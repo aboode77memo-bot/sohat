@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>صحة ولياقة السعودية | نحو مجتمع حيوي وصحة مستدامة</title>
+    <!-- استيراد خط تجوال وكايرو من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- استيراد Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- استيراد أيقونات Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Tajawal', 'Cairo', 'sans-serif'],
+                        heading: ['Cairo', 'Tajawal', 'sans-serif'],
+                    },
+                    colors: {
+                        saudi: {
+                            green: '#006C35',
+                            dark: '#004D25',
+                            light: '#E6F4EC',
+                            mint: '#F2FAF6',
+                            gold: '#C5A059',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #F8FAFC;
+            color: #1E293B;
+        }
+        h1, h2, h3, h4 {
+            font-family: 'Cairo', sans-serif;
+        }
+        /* تأثير النبض للمؤشر المباشر */
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); opacity: 0.8; }
+            70% { transform: scale(2); opacity: 0; }
+            100% { transform: scale(2); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: #10B981;
+            animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        /* شريط التمرير المخصص */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #006C35;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #004D25;
+        }
+        /* حركة شريط الأخبار العاجلة */
+        @keyframes ticker-scroll {
+            0% { transform: translateX(0%); }
+            100% { transform: translateX(50%); }
+        }
+        .ticker-content {
+            display: inline-flex;
+            white-space: nowrap;
+            animation: ticker-scroll 35s linear infinite;
+        }
+        .ticker-content:hover {
+            animation-play-state: paused;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-saudi-green selection:text-white">
+
+    <!-- شريط الأخبار العاجلة العلوي -->
+    <div class="bg-saudi-dark text-white text-sm py-2 px-4 border-b border-emerald-800 overflow-hidden">
+        <div class="max-w-7xl mx-auto flex items-center gap-3">
+            <span class="bg-emerald-500 text-white text-xs font-bold px-2.5 py-1 rounded-full flex items-center gap-1.5 shrink-0">
+                <span class="w-2 h-2 rounded-full bg-white animate-ping"></span>
+                عاجل الصحة
+            </span>
+            <div class="overflow-hidden relative w-full">
+                <div id="top-news-ticker" class="ticker-content gap-12 text-emerald-50 font-medium">
+                    <!-- يتم تعبئته تلقائياً عبر الجافاسكربت -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الهيدر والقائمة الرئيسية -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- الشعار -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-saudi-green to-emerald-600 flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                        <i data-lucide="heart-pulse" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl font-extrabold text-saudi-dark tracking-tight">صحة ولياقة</span>
+                        <span class="block text-xs text-saudi-green font-semibold">المملكة العربية السعودية</span>
+                    </div>
+                </a>
+
+                <!-- روابط التنقل (سطح المكتب) -->
+                <nav class="hidden md:flex items-center gap-8 font-bold text-slate-600">
+                    <a href="#home" class="text-saudi-green hover:text-saudi-dark transition-colors">الرئيسية</a>
+                    <a href="#news-section" class="hover:text-saudi-green transition-colors flex items-center gap-1.5">
+                        آخر الأخبار
+                        <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    </a>
+                    <a href="#gov-health-section" class="hover:text-saudi-green transition-colors">النظام الصحي والتوعية</a>
+                    <a href="#articles-section" class="hover:text-saudi-green transition-colors">المقالات الصحية</a>
+                    <a href="#calculator-section" class="hover:text-saudi-green transition-colors">حاسبة اللياقة</a>
+                </nav>
+
+                <!-- أزرار الإجراءات السريعة -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button onclick="openAddNewsModal()" class="text-sm font-bold text-saudi-green bg-saudi-light hover:bg-emerald-100 px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2">
+                        <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                        نشر خبر صحي
+                    </button>
+                </div>
+
+                <!-- زر القائمة للموبايل -->
+                <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl text-slate-600 hover:bg-slate-100" aria-label="القائمة">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- القائمة المنسدلة للموبايل -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 px-4 pt-2 pb-5 space-y-2 shadow-lg">
+            <a href="#home" class="block px-4 py-2.5 rounded-xl font-bold text-saudi-green bg-saudi-mint">الرئيسية</a>
+            <a href="#news-section" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">آخر الأخبار الصحية</a>
+            <a href="#gov-health-section" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">النظام الصحي والتوعية</a>
+            <a href="#articles-section" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">المقالات الصحية</a>
+            <a href="#calculator-section" class="block px-4 py-2.5 rounded-xl font-bold text-slate-700 hover:bg-slate-50">حاسبة اللياقة والترطيب</a>
+            <button onclick="openAddNewsModal()" class="w-full mt-2 text-center font-bold text-white bg-saudi-green px-4 py-2.5 rounded-xl flex items-center justify-center gap-2">
+                <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                إضافة خبر صحي جديد
+            </button>
+        </div>
+    </header>
+
+    <!-- القسم الرئيسي (Hero Section) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-saudi-mint via-white to-slate-50 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <!-- زخرفة خلفية ناعمة -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-12 w-96 h-96 bg-emerald-200/30 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-12 -translate-x-12 w-96 h-96 bg-saudi-gold/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative">
+            <div class="grid lg:grid-cols-12 gap-12 items-center">
+                <!-- النص الرئيسي -->
+                <div class="lg:col-span-7 space-y-6 text-center lg:text-right">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-saudi-light border border-emerald-200 text-saudi-green font-bold text-sm">
+                        <i data-lucide="sparkles" class="w-4 h-4 text-saudi-gold"></i>
+                        <span>مستهدفات برنامج جودة الحياة • رؤية السعودية 2030</span>
+                    </div>
+
+                    <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 leading-tight">
+                        نحو <span class="text-saudi-green">مجتمع حيوي</span> وصحة مستدامة في المملكة
+                    </h1>
+
+                    <p class="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                        منصتك الشاملة لمتابعة مستجدات القطاع الصحي والرياضي في المملكة العربية السعودية لحظة بلحظة، مع مقالات طبية موثوقة وإرشادات عملية لنمط حياة نشط يتناسب مع بيئتنا وثقافتنا.
+                    </p>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#news-section" class="px-6 py-3.5 rounded-2xl bg-saudi-green hover:bg-saudi-dark text-white font-bold shadow-lg shadow-emerald-900/15 transition-all flex items-center gap-2">
+                            <i data-lucide="radio" class="w-5 h-5"></i>
+                            تصفح الأخبار المباشرة
+                        </a>
+                        <a href="#articles-section" class="px-6 py-3.5 rounded-2xl bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-bold shadow-sm transition-all flex items-center gap-2">
+                            <i data-lucide="book-open" class="w-5 h-5 text-saudi-green"></i>
+                            اقرأ المقالات الصحية
+                        </a>
+                    </div>
+                </div>
+
+                <!-- بطاقة الإحصائيات الوطنية -->
+                <div class="lg:col-span-5">
+                    <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl shadow-slate-200/60 border border-slate-100 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-4">
+                            <div>
+                                <h2 class="text-lg font-extrabold text-slate-900">مؤشرات الصحة واللياقة</h2>
+                                <p class="text-xs text-slate-500">تحديثات التحول الصحي وجودة الحياة 2026</p>
+                            </div>
+                            <span class="px-3 py-1 bg-saudi-light text-saudi-green text-xs font-bold rounded-xl">المملكة 🇸🇦</span>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-1 gap-4">
+                            <!-- مؤشر 1 -->
+                            <div class="p-4 rounded-2xl bg-saudi-mint border border-emerald-100 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-saudi-green text-white flex items-center justify-center font-extrabold text-lg shrink-0">
+                                    97%
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">التغطية الصحية الشاملة</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">للتجمعات السكانية في كافة مناطق المملكة</p>
+                                </div>
+                            </div>
+
+                            <!-- مؤشر 2 -->
+                            <div class="p-4 rounded-2xl bg-amber-50/70 border border-amber-100 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-saudi-gold text-white flex items-center justify-center font-extrabold text-lg shrink-0">
+                                    150
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">دقيقة نشاط بدني أسبوعياً</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">المعدل الموصى به للبالغين لتعزيز الوقاية</p>
+                                </div>
+                            </div>
+
+                            <!-- مؤشر 3 -->
+                            <div class="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 flex items-center gap-4">
+                                <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center font-extrabold text-lg shrink-0">
+                                    89%
+                                </div>
+                                <div>
+                                    <h3 class="font-bold text-slate-900 text-sm">مؤشر تجربة المستفيد</h3>
+                                    <p class="text-xs text-slate-600 mt-0.5">رضى المستفيدين عن خدمات الرعاية الرقمية</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم آخر الأخبار الصحية (متجدد أولاً بأول) -->
+    <section id="news-section" class="py-16 bg-white border-y border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- رأس القسم مع أدوات التحديث المباشر -->
+            <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="relative flex h-3 w-3 live-dot">
+                            <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                        </span>
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-200">
+                            مباشر • يتجدد تلقائياً
+                        </span>
+                        <span id="last-updated-time" class="text-xs text-slate-500 font-medium">
+                            آخر تحديث: الآن
+                        </span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        آخر الأخبار الصحية في المملكة
+                    </h2>
+                </div>
+
+                <!-- لوحة تحكم التحديث التلقائي واليدوي -->
+                <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-2.5 rounded-2xl border border-slate-200/80">
+                    <!-- عداد التحديث التلقائي -->
+                    <div class="flex items-center gap-2 px-3 py-1.5 bg-white rounded-xl border border-slate-200 text-xs font-bold text-slate-700">
+                        <i data-lucide="clock" class="w-4 h-4 text-saudi-green"></i>
+                        <span>التحديث القادم خلال:</span>
+                        <span id="refresh-countdown" class="text-saudi-green font-extrabold w-7 text-center">60ث</span>
+                    </div>
+
+                    <!-- زر إيقاف/تشغيل التحديث التلقائي -->
+                    <button id="toggle-auto-refresh" onclick="toggleAutoRefresh()" class="px-3 py-1.5 rounded-xl bg-emerald-100 text-saudi-dark text-xs font-bold hover:bg-emerald-200 transition-colors flex items-center gap-1.5" title="تبديل التحديث التلقائي">
+                        <i data-lucide="pause-circle" id="auto-refresh-icon" class="w-4 h-4"></i>
+                        <span id="auto-refresh-label">تلقائي: مفعل</span>
+                    </button>
+
+                    <!-- زر التحديث الفوري -->
+                    <button id="manual-refresh-btn" onclick="refreshNewsFeed(true)" class="px-4 py-1.5 rounded-xl bg-saudi-green hover:bg-saudi-dark text-white text-xs font-bold transition-all flex items-center gap-1.5 shadow-sm">
+                        <i data-lucide="refresh-cw" id="refresh-spin-icon" class="w-4 h-4"></i>
+                        تحديث الأخبار الآن
+                    </button>
+                </div>
+            </div>
+
+            <!-- أزرار تصفية تصنيفات الأخبار -->
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+                <div class="flex flex-wrap gap-2" id="news-filters">
+                    <button onclick="filterNews('all')" data-cat="all" class="news-filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-saudi-green text-white transition-all">
+                        جميع الأخبار
+                    </button>
+                    <button onclick="filterNews('وزارة الصحة')" data-cat="وزارة الصحة" class="news-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        وزارة الصحة
+                    </button>
+                    <button onclick="filterNews('التحول الصحي')" data-cat="التحول الصحي" class="news-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        التحول الصحي
+                    </button>
+                    <button onclick="filterNews('اللياقة والرياضة')" data-cat="اللياقة والرياضة" class="news-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all">
+                        اللياقة والرياضة
+                    </button>
+                </div>
+
+                <div id="feed-source-status" class="text-xs text-slate-500 flex items-center gap-1.5">
+                    <i data-lucide="rss" class="w-3.5 h-3.5 text-saudi-green"></i>
+                    <span>متصل بموجز الأخبار الصحية السعودية المباشر</span>
+                </div>
+            </div>
+
+            <!-- شبكة عرض الأخبار -->
+            <div id="news-grid" class="grid md:grid-cols-2 gap-6">
+                <!-- يتم حقن بطاقات الأخبار هنا ديناميكياً -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم التوعية الصحية ونظام الصحة الحكومي -->
+    <section id="gov-health-section" class="py-16 bg-gradient-to-b from-saudi-mint/70 to-white border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12">
+                <div class="max-w-3xl space-y-3">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-saudi-light border border-emerald-200 text-saudi-green text-xs font-extrabold">
+                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                        <span>منظومة الرعاية الصحية الوطنية • رؤية 2030</span>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                        التوعية الصحية ونظام الصحة الحكومي في المملكة
+                    </h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        تقدم المملكة العربية السعودية نموذجاً عالمياً رائداً في الرعاية الصحية المتكاملة عبر التحول الرقمي، الوقاية الاستباقية، وتسهيل وصول الخدمات الطبية لجميع المواطنين والمقيمين بجودة عالية.
+                    </p>
+                </div>
+
+                <!-- بطاقة طوارئ سريعة -->
+                <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-sm flex items-center gap-4 shrink-0">
+                    <div class="w-12 h-12 rounded-xl bg-saudi-green text-white flex items-center justify-center shrink-0">
+                        <i data-lucide="phone-call" class="w-6 h-6"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xs font-bold text-slate-500">مركز اتصالات الصحة الموحد</span>
+                        <span class="text-xl font-extrabold text-saudi-dark tracking-wider">937</span>
+                        <span class="block text-[11px] text-emerald-700 font-semibold">استشارات طبية فورية على مدار الساعة</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- شبكة برامج وخدمات النظام الصحي الحكومي -->
+            <div id="gov-programs-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- يتم حقن بطاقات النظام الصحي الحكومي عبر الجافاسكربت -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم المقالات في الصحة واللياقة -->
+    <section id="articles-section" class="py-16 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-10 space-y-3">
+                <span class="inline-block px-3.5 py-1 rounded-full bg-saudi-light text-saudi-green text-xs font-extrabold">
+                    التوعية الصحية ونمط الحياة
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900">
+                    مقالات مختارة في الصحة واللياقة البدنية
+                </h2>
+                <p class="text-slate-600 text-sm sm:text-base">
+                    محتوى علمي مبسط ومصمم خصيصاً ليتوافق مع نمط الحياة والطقس والعادات الغذائية في المملكة العربية السعودية.
+                </p>
+            </div>
+
+            <!-- تبويبات تصنيف المقالات -->
+            <div class="flex flex-wrap justify-center gap-2.5 mb-10" id="article-filters">
+                <button onclick="filterArticles('all')" data-art-cat="all" class="art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-saudi-green text-white shadow-sm transition-all">
+                    الكل
+                </button>
+                <button onclick="filterArticles('اللياقة البدنية')" data-art-cat="اللياقة البدنية" class="art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-saudi-green transition-all">
+                    اللياقة البدنية
+                </button>
+                <button onclick="filterArticles('التغذية')" data-art-cat="التغذية" class="art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-saudi-green transition-all">
+                    التغذية
+                </button>
+                <button onclick="filterArticles('التوعية الصحية')" data-art-cat="التوعية الصحية" class="art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-saudi-green transition-all">
+                    التوعية الصحية
+                </button>
+            </div>
+
+            <!-- شبكة المقالات -->
+            <div id="articles-grid" class="grid md:grid-cols-2 lg:grid-cols-2 gap-8">
+                <!-- يتم حقن بطاقات المقالات هنا -->
+            </div>
+        </div>
+    </section>
+
+    <!-- قسم حاسبة اللياقة والترطيب اليومي -->
+    <section id="calculator-section" class="py-16 bg-white border-t border-slate-200/70">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-gradient-to-br from-saudi-dark via-saudi-green to-emerald-700 rounded-3xl p-6 sm:p-10 text-white shadow-2xl overflow-hidden relative">
+                <div class="absolute -left-16 -bottom-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none"></div>
+
+                <div class="grid lg:grid-cols-12 gap-8 items-center relative">
+                    <!-- المدخلات -->
+                    <div class="lg:col-span-6 space-y-5">
+                        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-emerald-100 text-xs font-bold">
+                            <i data-lucide="calculator" class="w-4 h-4"></i>
+                            أداة تفاعلية ذكية
+                        </div>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold">
+                            حاسبة اللياقة والترطيب اليومي
+                        </h2>
+                        <p class="text-emerald-100 text-sm leading-relaxed">
+                            احسب مؤشر كتلة الجسم (BMI) واحتياجك اليومي المثالي من الماء—خاصة في أجواء المملكة الدافئة—بالإضافة إلى هدفك الأسبوعي من النشاط البدني.
+                        </p>
+
+                        <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                            <div>
+                                <label for="weight-input" class="block text-xs font-bold text-emerald-100 mb-1.5">الوزن (كجم)</label>
+                                <input type="number" id="weight-input" value="75" min="30" max="250" class="w-full px-4 py-3 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 font-bold focus:outline-none focus:ring-2 focus:ring-white">
+                            </div>
+                            <div>
+                                <label for="height-input" class="block text-xs font-bold text-emerald-100 mb-1.5">الطول (سم)</label>
+                                <input type="number" id="height-input" value="172" min="100" max="230" class="w-full px-4 py-3 rounded-xl bg-white/15 border border-white/25 text-white placeholder-emerald-200 font-bold focus:outline-none focus:ring-2 focus:ring-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="activity-input" class="block text-xs font-bold text-emerald-100 mb-1.5">مستوى النشاط والطقس</label>
+                            <select id="activity-input" class="w-full px-4 py-3 rounded-xl bg-saudi-dark border border-white/25 text-white font-bold focus:outline-none focus:ring-2 focus:ring-white">
+                                <option value="normal">نشاط معتدل / أجواء معتدلة</option>
+                                <option value="active">نشاط رياضي مرتفع أو عمل ميداني في الطقس الحار</option>
+                            </select>
+                        </div>
+
+                        <button onclick="calculateFitness()" class="w-full py-3.5 rounded-xl bg-white text-saudi-dark hover:bg-emerald-50 font-extrabold shadow-lg transition-all flex items-center justify-center gap-2">
+                            <i data-lucide="activity" class="w-5 h-5"></i>
+                            احسب مؤشراتي الصحية
+                        </button>
+                    </div>
+
+                    <!-- النتائج -->
+                    <div class="lg:col-span-6">
+                        <div class="bg-white text-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+                            <h3 class="font-extrabold text-lg text-slate-900 border-b border-slate-100 pb-3 flex items-center justify-between">
+                                <span>نتائج التقييم الصحي</span>
+                                <span id="bmi-badge" class="px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-saudi-green">وزن مثالي</span>
+                            </h3>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-100 text-center">
+                                    <span class="block text-xs text-slate-500 font-bold mb-1">مؤشر كتلة الجسم (BMI)</span>
+                                    <span id="bmi-result" class="text-2xl sm:text-3xl font-extrabold text-saudi-green">25.4</span>
+                                    <span class="block text-[11px] text-slate-400 mt-1">كجم / م²</span>
+                                </div>
+
+                                <div class="p-4 rounded-2xl bg-sky-50 border border-sky-100 text-center">
+                                    <span class="block text-xs text-sky-700 font-bold mb-1">الاحتياج اليومي للماء</span>
+                                    <span id="water-result" class="text-2xl sm:text-3xl font-extrabold text-sky-600">2.6</span>
+                                    <span class="block text-[11px] text-sky-600/80 mt-1">لتر يومياً (~11 كوب)</span>
+                                </div>
+                            </div>
+
+                            <div class="p-4 rounded-2xl bg-saudi-mint border border-emerald-100 flex items-start gap-3">
+                                <i data-lucide="check-circle-2" class="w-5 h-5 text-saudi-green shrink-0 mt-0.5"></i>
+                                <div class="text-xs text-slate-700 leading-relaxed" id="fitness-advice">
+                                    يُنصح بممارسة <strong>150 دقيقة</strong> أسبوعياً من المشي السريع أو السباحة، موزعة على 5 أيام (30 دقيقة يومياً) للحفاظ على صحة القلب واللياقة.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- التذييل (Footer) -->
+    <footer class="bg-slate-900 text-slate-300 pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+                <!-- عن المنصة -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-saudi-green flex items-center justify-center text-white">
+                            <i data-lucide="heart-pulse" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <span class="block text-lg font-extrabold text-white">صحة ولياقة السعودية</span>
+                            <span class="block text-xs text-emerald-400">نحو مجتمع حيوي وصحة مستدامة</span>
+                        </div>
+                    </div>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        بوابة معرفية وإخبارية تهدف إلى تعزيز الوعي الصحي والنشاط البدني في المملكة العربية السعودية، وتسليط الضوء على منجزات التحول الصحي ضمن رؤية 2030.
+                    </p>
+                </div>
+
+                <!-- روابط سريعة -->
+                <div class="space-y-4">
+                    <h3 class="text-white font-extrabold text-base">روابط سريعة</h3>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#home" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>الصفحة الرئيسية</a></li>
+                        <li><a href="#news-section" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>آخر الأخبار الصحية المباشرة</a></li>
+                        <li><a href="#gov-health-section" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>التوعية ونظام الصحة الحكومي</a></li>
+                        <li><a href="#articles-section" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>مكتبة المقالات الصحية</a></li>
+                        <li><a href="#calculator-section" class="hover:text-emerald-400 transition-colors flex items-center gap-2"><i data-lucide="chevron-left" class="w-4 h-4 text-emerald-500"></i>حاسبة مؤشر كتلة الجسم والماء</a></li>
+                    </ul>
+                </div>
+
+                <!-- أرقام الطوارئ الصحية في المملكة -->
+                <div class="space-y-4">
+                    <h3 class="text-white font-extrabold text-base">أرقام الطوارئ والخدمات الصحية</h3>
+                    <div class="space-y-3">
+                        <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-saudi-green/20 text-emerald-400 flex items-center justify-center">
+                                    <i data-lucide="headphones" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-sm font-bold text-white">وزارة الصحة</span>
+                                    <span class="block text-xs text-slate-400">الاستشارات والبلاغات الصحية</span>
+                                </div>
+                            </div>
+                            <span class="text-xl font-extrabold text-emerald-400">937</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-rose-500/20 text-rose-400 flex items-center justify-center">
+                                    <i data-lucide="ambulance" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-sm font-bold text-white">هيئة الهلال الأحمر</span>
+                                    <span class="block text-xs text-slate-400">الإسعاف والحالات الطارئة</span>
+                                </div>
+                            </div>
+                            <span class="text-xl font-extrabold text-rose-400">997</span>
+                        </div>
+
+                        <div class="p-3.5 rounded-2xl bg-slate-800/90 border border-slate-700 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="w-9 h-9 rounded-xl bg-sky-500/20 text-sky-400 flex items-center justify-center">
+                                    <i data-lucide="shield-alert" class="w-5 h-5"></i>
+                                </span>
+                                <div>
+                                    <span class="block text-sm font-bold text-white">الطوارئ الموحد</span>
+                                    <span class="block text-xs text-slate-400">العمليات الأمنية والإنسانية</span>
+                                </div>
+                            </div>
+                            <span class="text-xl font-extrabold text-sky-400">911</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+                <p>© 2026 منصة صحة ولياقة المملكة العربية السعودية. المعلومات الواردة للتوعية الصحية ولا تغني عن استشارة الطبيب.</p>
+                <span class="text-emerald-400 font-bold">رؤية السعودية 2030 • مجتمع حيوي</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- نافذة منبثقة لقراءة المقالات وتفاصيل النظام الصحي -->
+    <div id="content-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-hidden shadow-2xl border border-slate-200 flex flex-col animate-fade-in">
+            <!-- رأس النافذة -->
+            <div class="p-6 border-b border-slate-100 flex items-start justify-between gap-4 bg-saudi-mint/50">
+                <div>
+                    <span id="modal-category" class="inline-block px-3 py-1 rounded-full bg-saudi-light text-saudi-green text-xs font-extrabold mb-2">
+                        التصنيف
+                    </span>
+                    <h3 id="modal-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-snug">
+                        عنوان المحتوى
+                    </h3>
+                    <div id="modal-meta" class="text-xs text-slate-500 mt-1.5 flex items-center gap-3"></div>
+                </div>
+                <button onclick="closeContentModal()" class="p-2 rounded-xl bg-white text-slate-500 hover:text-slate-800 hover:bg-slate-100 border border-slate-200 transition-colors shrink-0" aria-label="إغلاق">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- محتوى النافذة -->
+            <div id="modal-body" class="p-6 overflow-y-auto space-y-4 text-slate-700 text-sm sm:text-base leading-relaxed">
+                <!-- يتم الحقن ديناميكياً -->
+            </div>
+
+            <!-- تذييل النافذة -->
+            <div class="p-4 border-t border-slate-100 bg-slate-50 flex justify-end">
+                <button onclick="closeContentModal()" class="px-6 py-2.5 rounded-xl bg-saudi-green hover:bg-saudi-dark text-white text-sm font-bold transition-colors">
+                    إغلاق النافذة
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة خبر صحي جديد (لإثبات التحديث الفوري) -->
+    <div id="add-news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-2xl border border-slate-200">
+            <div class="p-6 border-b border-slate-100 flex items-center justify-between bg-saudi-mint/50">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-saudi-green text-white flex items-center justify-center">
+                        <i data-lucide="newspaper" class="w-5 h-5"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">نشر خبر صحي عاجل</h3>
+                </div>
+                <button onclick="closeAddNewsModal()" class="p-2 rounded-xl text-slate-500 hover:bg-slate-100">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <form onsubmit="submitCustomNews(event)" class="p-6 space-y-4">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">عنوان الخبر الصحي</label>
+                    <input type="text" id="new-news-title" required placeholder="مثال: وزارة الصحة تطلق حملة الفحص المبكر في الرياض..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saudi-green">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">التصنيف</label>
+                        <select id="new-news-category" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-saudi-green">
+                            <option value="وزارة الصحة">وزارة الصحة</option>
+                            <option value="التحول الصحي">التحول الصحي</option>
+                            <option value="اللياقة والرياضة">اللياقة والرياضة</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">المصدر الرسمي</label>
+                        <input type="text" id="new-news-source" value="وزارة الصحة السعودية" required class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saudi-green">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">تفاصيل الخبر</label>
+                    <textarea id="new-news-summary" rows="3" required placeholder="اكتب ملخص الخبر الصحي ليظهر فوراً في شريط الأخبار العاجلة وقائمة المستجدات..." class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-saudi-green"></textarea>
+                </div>
+
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button type="button" onclick="closeAddNewsModal()" class="px-4 py-2.5 rounded-xl border border-slate-200 text-slate-600 text-sm font-bold hover:bg-slate-50">
+                        إلغاء
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-saudi-green hover:bg-saudi-dark text-white text-sm font-bold shadow-md transition-colors flex items-center gap-2">
+                        <i data-lucide="send" class="w-4 h-4"></i>
+                        نشر وتحديث الآن
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- إشعار منبثق للتنبيهات السريعة (Toast Notification) -->
+    <div id="toast-notification" class="fixed bottom-5 left-5 z-50 transform translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 text-sm font-bold">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span id="toast-message">تم تحديث الأخبار الصحية بنجاح</span>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // 1. بيانات الأخبار الصحية السعودية (الأساسية + المتجددة)
+        // ==========================================
+        let newsItems = [
+            {
+                id: 1,
+                title: "وزارة الصحة تعلن توسيع نطاق خدمات الرعاية الافتراضية عبر تطبيق صحتي لتشمل 15 تخصصاً دقيقاً",
+                summary: "في إطار التحول الرقمي الصحي، أتاح تطبيق صحتي للمستفيدين حجز الاستشارات الطبية الفورية عن بُعد ومراجعة نتائج الفحوصات المخبرية وصرف الوصفات إلكترونياً.",
+                category: "التحول الصحي",
+                source: "وزارة الصحة",
+                time: "منذ 12 دقيقة",
+                isNew: true
+            },
+            {
+                id: 2,
+                title: "الاتحاد السعودي للرياضة للجميع يطلق النسخة الجديدة من تحدي 'امش 30' في 13 منطقة بالمملكة",
+                summary: "تهدف المبادرة إلى تشجيع كافة فئات المجتمع على ممارسة رياضة المشي لمدة 30 دقيقة يومياً عبر مسارات مهيأة في الحدائق والواجهات البحرية.",
+                category: "اللياقة والرياضة",
+                source: "الرياضة للجميع",
+                time: "منذ 38 دقيقة",
+                isNew: true
+            },
+            {
+                id: 3,
+                title: "هيئة الصحة العامة (وقاية) تصدر الدليل التوعوي المحدث للوقاية من السكري وضغط الدم",
+                summary: "يتضمن الدليل إرشادات عملية حول التوازن الغذائي، تقليل استهلاك السكريات والصوديوم، وأهمية الفحص الدوري السنوي لمن تجاوزوا سن الـ 35 عاماً.",
+                category: "وزارة الصحة",
+                source: "هيئة وقاية",
+                time: "منذ ساعتين",
+                isNew: false
+            },
+            {
+                id: 4,
+                title: "تطوير 120 مركز رعاية صحية أولية وفق الهوية الحديثة لتعزيز الطب الوقائي وصحة الأسرة",
+                summary: "يشمل التطوير تجهيز عيادات متكاملة للأمراض المزمنة، وصحة المرأة والطفل، والتثقيف الغذائي، مع تقليص فترات الانتظار إلى أقل من 15 دقيقة.",
+                category: "التحول الصحي",
+                source: "التجمعات الصحية",
+                time: "منذ 4 ساعات",
+                isNew: false
+            }
+        ];
+
+        // قائمة الأخبار المتجددة التي يتم سحبها تلقائياً لإثبات التحديث المستمر
+        const incomingLiveNewsPool = [
+            {
+                title: "انطلاق التحضيرات الرسمية لماراثون الرياض الدولي بمشاركة قياسية من العدائين المحليين والدوليين",
+                summary: "يتضمن السباق مسارات متنوعة تناسب المحترفين والهواة والعائلات (42 كم، 21 كم، 10 كم، و4 كم) لتعزيز ثقافة الجري واللياقة البدنية.",
+                category: "اللياقة والرياضة",
+                source: "وزارة الرياضة"
+            },
+            {
+                title: "مجلس الضمان الصحي يعتمد حزمة منافع وقائية جديدة تغطي الفحوصات الاستباقية وبرامج الإقلاع عن التدخين",
+                summary: "تهدف المنافع الجديدة إلى رفع جودة الحياة وتعزيز مفهوم الوقاية قبل العلاج لجميع المؤمن لهم في القطاع الخاص.",
+                category: "التحول الصحي",
+                source: "مجلس الضمان الصحي"
+            },
+            {
+                title: "وزارة الصحة تطلق حملة التطعيم الموسمية ضد الإنفلونزا عبر أكثر من 800 مركز صحي وتطبيق صحتي",
+                summary: "أكدت الوزارة أن اللقاح متاح مجاناً للمواطنين والمقيمين، مع أولوية لكبار السن والممارسين الصحيين والمصابين بالأمراض المزمنة.",
+                category: "وزارة الصحة",
+                source: "وزارة الصحة"
+            },
+            {
+                title: "الهيئة العامة للغذاء والدواء تشدد على مبادرة وضع السعرات الحرارية ونسبة السكر المضاف على قوائم المطاعم",
+                summary: "تساهم المبادرة في تمكين المستهلكين في المملكة من اتخاذ خيارات غذائية صحية مدروسة والحد من معدلات السمنة.",
+                category: "وزارة الصحة",
+                source: "الغذاء والدواء"
+            },
+            {
+                title: "افتتاح مسارات جديدة للدراجات الهوائية بطول 45 كيلومتراً ضمن مشاريع أنسنة المدن وجودة الحياة",
+                summary: "تم تزويد المسارات بإنارة ذكية، محطات استراحة، ومناطق تشجير متكاملة لتوفير بيئة آمنة لممارسة الرياضة طوال العام.",
+                category: "اللياقة والرياضة",
+                source: "برنامج جودة الحياة"
+            }
+        ];
+
+        let currentNewsFilter = 'all';
+        let autoRefreshEnabled = true;
+        let countdownSeconds = 60;
+        let incomingPoolIndex = 0;
+
+        // ==========================================
+        // 2. بيانات التوعية ونظام الصحة الحكومي
+        // ==========================================
+        const govHealthPrograms = [
+            {
+                id: 'transformation',
+                title: 'برنامج تحول القطاع الصحي',
+                badge: 'رؤية السعودية 2030',
+                icon: 'building-2',
+                shortDesc: 'إعادة هيكلة شاملة للقطاع الصحي لتعزيز الصحة العامة، الوقاية من الأمراض، وتسهيل الحصول على الرعاية.',
+                details: [
+                    'يرتكز البرنامج على 4 أهداف استراتيجية: تسهيل الحصول على الخدمات الصحية، تحسين جودة وكفاءة الخدمات، تعزيز الوقاية ضد المخاطر الصحية، وتعزيز السلامة المرورية.',
+                    'تم تأسيس التجمعات الصحية في مختلف مناطق المملكة لتقديم رعاية متكاملة تبدأ من الرعاية الأولية وتصل إلى التخصصية الدقيقة.',
+                    'تطبيق نموذج الرعاية الصحية الحديث (Model of Care) الذي يضع صحة الإنسان في محور الاهتمام قبل الإصابة بالمرض.'
+                ]
+            },
+            {
+                id: 'sehhaty',
+                title: 'منصة وتطبيق "صحتي"',
+                badge: 'الصحة الرقمية',
+                icon: 'smartphone',
+                shortDesc: 'البوابة الرقمية الموحدة لوزارة الصحة لحجز المواعيد، الاستشارات الفورية، متابعة الخطوات، والملف الطبي.',
+                details: [
+                    'يتيح التطبيق حجز مواعيد مراكز الرعاية الصحية الأولية وعيادات الفحص المبكر بكل سهولة.',
+                    'خدمة "الاستشارة الفورية" للتواصل الصوتي أو الكتابي مع طبيب معتمد خلال دقائق على مدار 24 ساعة.',
+                    'متابعة المؤشرات الحيوية، السجل التطعيمي، نتائج الفحوصات المخبرية، والوصفات الطبية الإلكترونية (وصفتي).'
+                ]
+            },
+            {
+                id: 'center937',
+                title: 'مركز اتصالات الصحة 937',
+                badge: 'خدمة 24/7',
+                icon: 'phone-call',
+                shortDesc: 'الرقم الموحد المجاني لتقديم الاستشارات الطبية، استقبال البلاغات، وحجز المواعيد لجميع سكان المملكة.',
+                details: [
+                    'يعمل المركز على مدار الساعة طوال أيام الأسبوع بكوادر طبية سعودية متخصصة.',
+                    'يقدم استشارات طبية فورية للحالات الطارئة وغير الطارئة وتوجيه المراجع لأقرب منشأة صحية مناسبة.',
+                    'يتيح للمستفيدين تقديم الملاحظات والمقترحات لرفع مستوى الرضا وجودة الخدمات الصحية.'
+                ]
+            },
+            {
+                id: 'insurance',
+                title: 'التأمين الصحي الوطني والضمان الصحي',
+                badge: 'التغطية الشاملة',
+                icon: 'shield-check',
+                shortDesc: 'منظومة تمويل وتأمين صحي تضمن حصول المواطنين والمقيمين على تغطية علاجية ووقائية عادلة ومستدامة.',
+                details: [
+                    'توفير التغطية الصحية الشاملة للمواطنين عبر مركز التأمين الصحي الوطني دون أعباء مالية.',
+                    'إشراف مجلس الضمان الصحي على جودة وثيقة التأمين للعاملين في القطاع الخاص وأسرهم.',
+                    'تضمين الفحوصات الوقائية الدورية وبرامج رعاية الأمومة والأمراض المزمنة ضمن المنافع الأساسية.'
+                ]
+            },
+            {
+                id: 'prevention',
+                title: 'مبادرات الوقاية والكشف المبكر',
+                badge: 'الطب الوقائي',
+                icon: 'heart-handshake',
+                shortDesc: 'برامج وطنية للفحص الاستباقي عن الأمراض المزمنة والأورام ومكافحة السمنة والتدخين.',
+                details: [
+                    'عيادات الفحص المبكر عن سرطان الثدي، سرطان القولون، وهشاشة العظام في المراكز الصحية والمستشفيات.',
+                    'عيادات الإقلاع عن التدخين المجانية المنتشرة في جميع مناطق المملكة مع توفير الأدوية المساعدة.',
+                    'حملات "اعرف أرقامك" لمتابعة قياسات ضغط الدم، السكر التراكمي، ومحيط الخصر بانتظام.'
+                ]
+            },
+            {
+                id: 'qol-fitness',
+                title: 'مبادرات الرياضة وجودة الحياة',
+                badge: 'مجتمع حيوي',
+                icon: 'footprints',
+                shortDesc: 'برامج مجتمعية وبنية تحتية رياضية حديثة لرفع نسبة الممارسين للرياضة أسبوعياً في المملكة.',
+                details: [
+                    'إنشاء مئات المسارات المخصصة للمشي والجري والدراجات الهوائية في المدن السعودية (مثل المسار الرياضي بالرياض).',
+                    'إطلاق تطبيقات تحفيزية وتحديات مجتمعية عبر الاتحاد السعودي للرياضة للجميع.',
+                    'تطوير الأندية الرياضية النسائية والرجالية وتسهيل الوصول للمرافق الرياضية في الأحياء السكنية.'
+                ]
+            }
+        ];
+
+        // ==========================================
+        // 3. بيانات المقالات الصحية والرياضية
+        // ==========================================
+        const healthArticles = [
+            {
+                id: 101,
+                title: "دليلك العملي لممارسة رياضة المشي في أجواء المملكة ومبادرة 'امش 30'",
+                category: "اللياقة البدنية",
+                readTime: "4 دقائق قراءة",
+                author: "د. سارة العتيبي • أخصائية طب الأسرة",
+                excerpt: "كيف تجعل المشي اليومي لمدة 30 دقيقة عادة مستدامة تحمي قلبك وتحسن مزاجك، مع أفضل الأوقات والنصائح للترطيب في المناخ الصحراوي.",
+                content: [
+                    "يُعد المشي السريع من أبسط وأكثر أنواع الرياضات فاعلية؛ إذ لا يتطلب تجهيزات معقدة ويمكن ممارسته في أي عمر. وتؤكد الدراسات الطبية أن المشي لمدة 30 دقيقة يومياً يقلل خطر الإصابة بأمراض القلب والسكري من النوع الثاني بنسبة تصل إلى 35%.",
+                    "في المملكة العربية السعودية، يفضل اختيار الأوقات المناسبة لممارسة المشي في الهواء الطلق، مثل ساعات الصباح الباكر بعد الفجر مباشرة أو بعد غروب الشمس، خاصة خلال أشهر الصيف، كما يمكن الاستفادة من المجمعات التجارية المغلقة والمكيفة أو مسارات المشي المظللة.",
+                    "نصائح ذهبية لنجاح عادة المشي: ارتدِ حذاءً رياضياً مريحاً يدعم قوس القدم، ابدأ بـ 10 دقائق تدريجياً ثم زد المدة، واشرب كوبين من الماء قبل المشي بنصف ساعة للحفاظ على توازن السوائل في الجسم."
+                ]
+            },
+            {
+                id: 102,
+                title: "التغذية السليمة في المائدة السعودية: كيف نستمتع بأطباقنا التقليدية بذكاء صحي؟",
+                category: "التغذية",
+                readTime: "5 دقائق قراءة",
+                author: "أ. فهد القحطاني • أخصائي تغذية علاجية",
+                excerpt: "المطبخ السعودي غني بالعناصر الغذائية المفيدة؛ تعرف على طرق تحضير صحية وتوازن الحصص الغذائية دون حرمان.",
+                content: [
+                    "تتميز المائدة السعودية بتنوعها وكرمها، ويمكننا الحفاظ على أصالة أطباقنا مع جعلها أكثر ملاءمة لصحتنا من خلال تعديلات ذكية في طرق الطهي وحجم الحصص.",
+                    "استخدم قاعدة الطبق الصحي: اجعل نصف طبقك من الخضروات الطازجة والسلطات، وربع الطبق من البروتين المشوي أو المسلوق (مثل الدجاج منزوع الجلد، السمك، أو اللحم قليل الدهن)، والربع الأخير من الكربوهيدرات المعقدة كالأرز البني أو البر والقرصان.",
+                    "عند تناول التمر والقهوة السعودية، يُنصح بالاكتفاء بـ 3 إلى 5 تمرات يومياً للحصول على الألياف والبوتاسيوم ومضادات الأكسدة دون الإفراط في السعرات الحرارية، وتقليل الدهون المهدرجة والسمن الصناعي واستبدالها بزيت الزيتون بكميات معتدلة."
+                ]
+            },
+            {
+                id: 103,
+                title: "اعرف أرقامك: الوقاية الاستباقية من السكري وارتفاع ضغط الدم",
+                category: "التوعية الصحية",
+                readTime: "6 دقائق قراءة",
+                author: "د. عبدالله الغامدي • استشاري الباطنة والغدد الصماء",
+                excerpt: "معظم حالات ما قبل السكري وارتفاع الضغط لا تظهر لها أعراض واضحة في البداية؛ تعرف على الفحوصات الدورية الأربعة التي تحمي حياتك.",
+                content: [
+                    "تُعرف الأمراض المزمنة مثل ارتفاع ضغط الدم والسكري من النوع الثاني بأنها صامتة في مراحلها الأولى، لذا فإن الفحص الدوري الاستباقي هو خط الدفاع الأول للحماية من مضاعفاتها على القلب والكلى والشبكية.",
+                    "تطلق وزارة الصحة السعودية مبادرة 'اعرف أرقامك' التي تركز على متابعة أربعة مؤشرات أساسية: قياس ضغط الدم (المثالي أقل من 120/80)، قياس السكر الصائم أو التراكمي، قياس محيط الخصر، ومؤشر كتلة الجسم.",
+                    "الخبر السار هو أن اكتشاف مرحلة 'ما قبل السكري' مبكراً يتيح العودة إلى المستويات الطبيعية تماماً عبر خفض الوزن بنسبة 5% إلى 7% فقط، والالتزام بالنشاط البدني المنتظم وتقليل المشروبات المحلاة."
+                ]
+            },
+            {
+                id: 104,
+                title: "الصحة النفسية وجودة النوم: الركيزة الخفية للأداء البدني والذهني",
+                category: "التوعية الصحية",
+                readTime: "4 دقائق قراءة",
+                author: "د. نورة السبيعي • استشارية الصحة النفسية",
+                excerpt: "العلاقة الوثيقة بين النشاط البدني، النوم العميق، وتقليل التوتر اليومي في بيئة العمل والحياة العصرية.",
+                content: [
+                    "لا تكتمل اللياقة البدنية دون صحة نفسية متوازنة ونوم عميق مريح. فأثناء النوم، يقوم الجسم بإصلاح الأنسجة العضلية، وتنظيم الهرمونات المسؤولة عن الشهية والتوتر مثل الكورتيزول.",
+                    "تشير الإرشادات الصحية إلى حاجة البالغين من 7 إلى 8 ساعات من النوم المتواصل ليلاً. ويساعد تثبيت موعد النوم والاستيقاظ، وتجنب الكافيين قبل النوم بـ 6 ساعات على الأقل، في تحسين جودة النوم بشكل ملحوظ.",
+                    "كما تعمل التمارين الهوائية المعتدلة على تحفيز إفراز هرمونات السعادة (الإندورفين والسيروتونين)، مما يخفف من ضغوط العمل اليومية ويعزز التركيز والإنتاجية."
+                ]
+            }
+        ];
+
+        let currentArticleFilter = 'all';
+
+        // ==========================================
+        // 4. دوال العرض والتحديث للأخبار المباشرة
+        // ==========================================
+        function renderTopTicker() {
+            const tickerEl = document.getElementById('top-news-ticker');
+            if (!tickerEl) return;
+            const tickerText = newsItems.map(item =>
+                `<span class="inline-flex items-center gap-2">
+                    <span class="text-emerald-300 font-bold">[${item.category}]</span>
+                    <span>${item.title}</span>
+                    <span class="text-emerald-400/80 text-xs">(${item.time})</span>
+                </span>`
+            ).join('<span class="text-emerald-600 mx-4">•</span>');
+
+            // تكرار المحتوى لضمان استمرارية الحركة بسلاسة
+            tickerEl.innerHTML = tickerText + '<span class="text-emerald-600 mx-4">•</span>' + tickerText;
+        }
+
+        function renderNewsGrid() {
+            const grid = document.getElementById('news-grid');
+            if (!grid) return;
+
+            const filtered = currentNewsFilter === 'all'
+                ? newsItems
+                : newsItems.filter(item => item.category === currentNewsFilter);
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-slate-50 rounded-2xl border border-slate-200">
+                        <p class="text-slate-500 font-bold">لا توجد أخبار ضمن هذا التصنيف حالياً.</p>
+                    </div>`;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(item => `
+                <article class="bg-white rounded-2xl p-6 border ${item.isNew ? 'border-emerald-300 ring-2 ring-emerald-500/10' : 'border-slate-200/80'} shadow-sm hover:shadow-md transition-all flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap">
+                            <div class="flex items-center gap-2">
+                                <span class="px-3 py-1 rounded-lg text-xs font-extrabold bg-saudi-light text-saudi-green">
+                                    ${item.category}
+                                </span>
+                                ${item.isNew ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-500 text-white animate-pulse">جديد</span>' : ''}
+                            </div>
+                            <span class="text-xs text-slate-400 font-medium flex items-center gap-1">
+                                <i data-lucide="clock" class="w-3.5 h-3.5"></i>
+                                ${item.time}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900 leading-snug hover:text-saudi-green transition-colors">
+                            ${item.title}
+                        </h3>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            ${item.summary}
+                        </p>
+                    </div>
+
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                        <span class="font-bold text-slate-500 flex items-center gap-1.5">
+                            <i data-lucide="check-badge" class="w-4 h-4 text-saudi-green"></i>
+                            المصدر: ${item.source}
+                        </span>
+                        <span class="text-saudi-green font-bold">تغطية مباشرة</span>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterNews(category) {
+            currentNewsFilter = category;
+            document.querySelectorAll('.news-filter-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.className = 'news-filter-btn active px-4 py-2 rounded-xl text-sm font-bold bg-saudi-green text-white transition-all';
+                } else {
+                    btn.className = 'news-filter-btn px-4 py-2 rounded-xl text-sm font-bold bg-slate-100 text-slate-700 hover:bg-slate-200 transition-all';
+                }
+            });
+            renderNewsGrid();
+        }
+
+        function refreshNewsFeed(isManual = false) {
+            const spinIcon = document.getElementById('refresh-spin-icon');
+            if (spinIcon) spinIcon.classList.add('animate-spin');
+
+            setTimeout(() => {
+                // إزالة علامة "جديد" عن الأخبار السابقة
+                newsItems.forEach(n => n.isNew = false);
+
+                // جلب خبر جديد من القائمة المتجددة
+                const nextNews = incomingLiveNewsPool[incomingPoolIndex % incomingLiveNewsPool.length];
+                incomingPoolIndex++;
+
+                const newEntry = {
+                    id: Date.now(),
+                    title: nextNews.title,
+                    summary: nextNews.summary,
+                    category: nextNews.category,
+                    source: nextNews.source,
+                    time: "الآن • تحديث مباشر",
+                    isNew: true
+                };
+
+                newsItems.unshift(newEntry);
+                if (newsItems.length > 8) newsItems.pop();
+
+                // تحديث وقت آخر تحديث
+                const now = new Date();
+                const timeStr = now.toLocaleTimeString('ar-SA', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+                document.getElementById('last-updated-time').textContent = `آخر تحديث: ${timeStr}`;
+
+                // إعادة ضبط المؤقت
+                countdownSeconds = 60;
+                updateCountdownDisplay();
+
+                renderTopTicker();
+                renderNewsGrid();
+
+                if (spinIcon) spinIcon.classList.remove('animate-spin');
+                showToast(isManual ? 'تم تحديث موجز الأخبار الصحية الفوري بنجاح' : 'وصل خبر صحي جديد إلى الموجز المباشر');
+            }, 450);
+        }
+
+        function updateCountdownDisplay() {
+            const el = document.getElementById('refresh-countdown');
+            if (el) {
+                el.textContent = autoRefreshEnabled ? `${countdownSeconds}ث` : 'متوقف';
+            }
+        }
+
+        function toggleAutoRefresh() {
+            autoRefreshEnabled = !autoRefreshEnabled;
+            const label = document.getElementById('auto-refresh-label');
+            const btn = document.getElementById('toggle-auto-refresh');
+
+            if (autoRefreshEnabled) {
+                label.textContent = 'تلقائي: مفعل';
+                btn.className = 'px-3 py-1.5 rounded-xl bg-emerald-100 text-saudi-dark text-xs font-bold hover:bg-emerald-200 transition-colors flex items-center gap-1.5';
+                showToast('تم تفعيل التحديث التلقائي للأخبار كل 60 ثانية');
+            } else {
+                label.textContent = 'تلقائي: متوقف';
+                btn.className = 'px-3 py-1.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-bold hover:bg-slate-300 transition-colors flex items-center gap-1.5';
+                showToast('تم إيقاف التحديث التلقائي مؤقتاً');
+            }
+            updateCountdownDisplay();
+        }
+
+        // مؤقت العد التنازلي كل ثانية
+        setInterval(() => {
+            if (!autoRefreshEnabled) return;
+            countdownSeconds--;
+            if (countdownSeconds <= 0) {
+                refreshNewsFeed(false);
+            } else {
+                updateCountdownDisplay();
+            }
+        }, 1000);
+
+        // ==========================================
+        // 5. دوال عرض النظام الصحي الحكومي والمقالات
+        // ==========================================
+        function renderGovPrograms() {
+            const grid = document.getElementById('gov-programs-grid');
+            if (!grid) return;
+
+            grid.innerHTML = govHealthPrograms.map(prog => `
+                <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-sm hover:shadow-lg hover:border-saudi-green/40 transition-all flex flex-col justify-between group">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div class="w-12 h-12 rounded-2xl bg-saudi-mint text-saudi-green group-hover:bg-saudi-green group-hover:text-white transition-colors flex items-center justify-center">
+                                <i data-lucide="${prog.icon}" class="w-6 h-6"></i>
+                            </div>
+                            <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">
+                                ${prog.badge}
+                            </span>
+                        </div>
+
+                        <h3 class="text-lg font-extrabold text-slate-900 group-hover:text-saudi-green transition-colors">
+                            ${prog.title}
+                        </h3>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            ${prog.shortDesc}
+                        </p>
+                    </div>
+
+                    <div class="pt-5 mt-5 border-t border-slate-100">
+                        <button onclick="openGovModal('${prog.id}')" class="w-full py-2.5 px-4 rounded-xl bg-saudi-mint hover:bg-saudi-green text-saudi-dark hover:text-white font-bold text-xs transition-all flex items-center justify-center gap-2">
+                            <span>استعراض التفاصيل والخدمات</span>
+                            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById('articles-grid');
+            if (!grid) return;
+
+            const filtered = currentArticleFilter === 'all'
+                ? healthArticles
+                : healthArticles.filter(art => art.category === currentArticleFilter);
+
+            grid.innerHTML = filtered.map(art => `
+                <article class="bg-white rounded-3xl p-6 sm:p-7 border border-slate-200/80 shadow-sm hover:shadow-lg transition-all flex flex-col justify-between gap-5">
+                    <div class="space-y-3.5">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="px-3.5 py-1 rounded-full bg-saudi-light text-saudi-green font-extrabold">
+                                ${art.category}
+                            </span>
+                            <span class="text-slate-400 font-medium flex items-center gap-1">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i>
+                                ${art.readTime}
+                            </span>
+                        </div>
+
+                        <h3 class="text-xl font-extrabold text-slate-900 leading-snug">
+                            ${art.title}
+                        </h3>
+
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            ${art.excerpt}
+                        </p>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100 flex items-center justify-between gap-4">
+                        <span class="text-xs font-bold text-slate-500 truncate">
+                            ${art.author}
+                        </span>
+                        <button onclick="openArticleModal(${art.id})" class="px-4 py-2 rounded-xl bg-saudi-green hover:bg-saudi-dark text-white text-xs font-bold transition-colors flex items-center gap-1.5 shrink-0">
+                            اقرأ المقال كاملاً
+                            <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        function filterArticles(category) {
+            currentArticleFilter = category;
+            document.querySelectorAll('.art-filter-btn').forEach(btn => {
+                if (btn.dataset.artCat === category) {
+                    btn.className = 'art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-saudi-green text-white shadow-sm transition-all';
+                } else {
+                    btn.className = 'art-filter-btn px-5 py-2.5 rounded-2xl text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:border-saudi-green transition-all';
+                }
+            });
+            renderArticles();
+        }
+
+        // ==========================================
+        // 6. النوافذ المنبثقة (Modals) والإشعارات
+        // ==========================================
+        function openArticleModal(articleId) {
+            const article = healthArticles.find(a => a.id === articleId);
+            if (!article) return;
+
+            document.getElementById('modal-category').textContent = article.category;
+            document.getElementById('modal-title').textContent = article.title;
+            document.getElementById('modal-meta').innerHTML = `
+                <span>${article.author}</span>
+                <span>•</span>
+                <span>${article.readTime}</span>
+            `;
+
+            document.getElementById('modal-body').innerHTML = article.content.map(paragraph =>
+                `<p class="leading-relaxed text-slate-700">${paragraph}</p>`
+            ).join('');
+
+            const modal = document.getElementById('content-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function openGovModal(progId) {
+            const prog = govHealthPrograms.find(p => p.id === progId);
+            if (!prog) return;
+
+            document.getElementById('modal-category').textContent = prog.badge;
+            document.getElementById('modal-title').textContent = prog.title;
+            document.getElementById('modal-meta').innerHTML = `<span>القطاع الصحي الحكومي • المملكة العربية السعودية</span>`;
+
+            document.getElementById('modal-body').innerHTML = `
+                <p class="font-bold text-slate-800">${prog.shortDesc}</p>
+                <div class="space-y-3 pt-2">
+                    ${prog.details.map(item => `
+                        <div class="p-3.5 rounded-2xl bg-saudi-mint border border-emerald-100 flex items-start gap-3">
+                            <span class="w-2 h-2 rounded-full bg-saudi-green mt-2 shrink-0"></span>
+                            <span class="text-sm text-slate-700">${item}</span>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            const modal = document.getElementById('content-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeContentModal() {
+            const modal = document.getElementById('content-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function openAddNewsModal() {
+            const modal = document.getElementById('add-news-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeAddNewsModal() {
+            const modal = document.getElementById('add-news-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function submitCustomNews(event) {
+            event.preventDefault();
+            const title = document.getElementById('new-news-title').value.trim();
+            const category = document.getElementById('new-news-category').value;
+            const source = document.getElementById('new-news-source').value.trim();
+            const summary = document.getElementById('new-news-summary').value.trim();
+
+            if (!title || !summary) return;
+
+            newsItems.forEach(n => n.isNew = false);
+            newsItems.unshift({
+                id: Date.now(),
+                title,
+                summary,
+                category,
+                source,
+                time: "الآن • عاجل",
+                isNew: true
+            });
+
+            renderTopTicker();
+            renderNewsGrid();
+            closeAddNewsModal();
+            event.target.reset();
+            showToast('تم نشر الخبر الصحي في الموجز المباشر فوراً!');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const msgEl = document.getElementById('toast-message');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3200);
+        }
+
+        // ==========================================
+        // 7. حاسبة اللياقة ومؤشر كتلة الجسم والترطيب
+        // ==========================================
+        function calculateFitness() {
+            const weight = parseFloat(document.getElementById('weight-input').value);
+            const heightCm = parseFloat(document.getElementById('height-input').value);
+            const activity = document.getElementById('activity-input').value;
+
+            if (!weight || !heightCm || weight < 25 || heightCm < 90) {
+                showToast('يرجى إدخال قيم صحيحة للوزن والطول');
+                return;
+            }
+
+            const heightM = heightCm / 100;
+            const bmi = (weight / (heightM * heightM)).toFixed(1);
+
+            // حساب احتياج الماء باللتر (35 مل لكل كجم + زيادة 500 مل للنشاط المرتفع أو الطقس الحار)
+            let waterLiters = (weight * 0.035);
+            if (activity === 'active') waterLiters += 0.55;
+            const waterFormatted = waterLiters.toFixed(1);
+            const cups = Math.round((waterLiters * 1000) / 240);
+
+            document.getElementById('bmi-result').textContent = bmi;
+            document.getElementById('water-result').textContent = waterFormatted;
+            document.querySelector('#water-result + span').textContent = `لتر يومياً (~${cups} كوب)`;
+
+            const badge = document.getElementById('bmi-badge');
+            const advice = document.getElementById('fitness-advice');
+
+            if (bmi < 18.5) {
+                badge.textContent = 'نقص في الوزن';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-amber-100 text-amber-800';
+                advice.innerHTML = 'يُنصح بزيادة السعرات الحرارية الصحية الغنية بالبروتين والدهون المفيدة، وممارسة تمارين المقاومة لبناء الكتلة العضلية.';
+            } else if (bmi >= 18.5 && bmi <= 24.9) {
+                badge.textContent = 'وزن مثالي';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-saudi-green';
+                advice.innerHTML = 'مؤشر ممتاز! حافظ على توازنك الغذائي ومارس <strong>150 دقيقة</strong> أسبوعياً من المشي السريع أو السباحة لتعزيز صحة القلب.';
+            } else if (bmi >= 25 && bmi <= 29.9) {
+                badge.textContent = 'زيادة طفيفة في الوزن';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-orange-100 text-orange-800';
+                advice.innerHTML = 'يُنصح بزيادة النشاط البدني إلى <strong>200 دقيقة</strong> أسبوعياً مع تقليل السكريات المضافة والمشروبات الغازية والالتزام بالترطيب الكافي.';
+            } else {
+                badge.textContent = 'سمنة • يُنصح بالمتابعة';
+                badge.className = 'px-3 py-1 rounded-full text-xs font-extrabold bg-rose-100 text-rose-800';
+                advice.innerHTML = 'نوصي بحجز استشارة في عيادات نمط الحياة الصحي عبر تطبيق <strong>صحتي</strong> لوضع خطة غذائية ورياضية آمنة ومخصصة لك.';
+            }
+
+            showToast('تم تحديث نتائج التقييم الصحي واللياقة');
+        }
+
+        // ==========================================
+        // 8. تهيئة الصفحة عند التحميل
+        // ==========================================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderTopTicker();
+            renderNewsGrid();
+            renderGovPrograms();
+            renderArticles();
+            calculateFitness();
+            lucide.createIcons();
+
+            // قائمة الموبايل
+            const mobileBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            if (mobileBtn && mobileMenu) {
+                mobileBtn.addEventListener('click', () => {
+                    mobileMenu.classList.toggle('hidden');
+                });
+                mobileMenu.querySelectorAll('a').forEach(link => {
+                    link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+                });
+            }
+
+            // إغلاق النوافذ المنبثقة عند الضغط خارج الصندوق
+            window.addEventListener('click', (e) => {
+                const contentModal = document.getElementById('content-modal');
+                const addNewsModal = document.getElementById('add-news-modal');
+                if (e.target === contentModal) closeContentModal();
+                if (e.target === addNewsModal) closeAddNewsModal();
+            });
+        });
+    </script>
+</body>
+</html>
